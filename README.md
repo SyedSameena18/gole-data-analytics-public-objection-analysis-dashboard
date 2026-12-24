@@ -111,6 +111,16 @@ All 115 relevant comments came from Hacker News.
 
 - Hacker News: 115 comments (100%)
 
+### Measurement Notes
+
+- **120 records collected:** Measured from the collected dataset.
+- **115 relevant comments:** Measured after relevance screening.
+- **5 irrelevant records:** Calculated as 120 minus 115.
+- **Objection frequencies:** Calculated from assigned objection tags.
+- **Sentiment counts:** Calculated from the 115 relevant comments.
+- **Source distribution:** Calculated from the source records.
+- **Practical severity:** Not independently measured.
+
 ## Dashboard
 
 The Excel dashboard contains five worksheets:
@@ -155,6 +165,12 @@ Three PNG chart exports are included:
 - Openpyxl
 - Microsoft Excel
 - Hacker News API
+
+## Gole Packages
+
+No Gole packages or fonts were used in this project because the analysis focused on public comments and did not display or convert Gole numerals.
+
+Therefore, no Gole package installation or Gole font attribution was required.
 
 ## Setup and Requirements
 
