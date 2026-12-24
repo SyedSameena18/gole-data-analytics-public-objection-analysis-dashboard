@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project analyses public comments discussing alternative numeral systems, including the Gole number system. The objective is to identify common objections, understand public sentiment, and present the findings through an Excel dashboard and visualisations.
+This project analyses public comments discussing alternative numeral systems, including the Gole number system. The objective is to identify common objections, examine sentiment, and present the findings through an Excel dashboard and visualisations.
 
 ## Dataset
 
@@ -10,11 +10,11 @@ This project analyses public comments discussing alternative numeral systems, in
 - **Relevant comments retained:** 115
 - **Irrelevant comments excluded:** 5
 - **Source platform:** Hacker News
-- **Data collection method:** Hacker News API
+- **Collection method:** Hacker News API
 - **Source URLs and dates:** Recorded in the cleaned dataset.
 - **Privacy:** Usernames and personally identifying information were excluded.
 
-The analysis uses comments from Hacker News only. Therefore, the findings represent this collected sample and should not be treated as representative of all public opinion.
+All relevant comments in this dataset came from Hacker News. The findings describe this sample only and are not representative of all public opinion.
 
 ## Methodology
 
@@ -23,35 +23,45 @@ The analysis followed these steps:
 1. Collected 120 public comments using the Hacker News API.
 2. Stored comment IDs, comment text, source URLs, and dates.
 3. Removed usernames and personally identifying information.
-4. Reviewed comment relevance and excluded 5 unrelated records.
+4. Reviewed relevance and excluded 5 unrelated records.
 5. Applied an eight-category objection coding framework (C1–C8).
 6. Classified sentiment as Positive, Neutral, or Negative.
 7. Calculated objection-tag frequencies and sentiment distribution.
-8. Created charts and an Excel dashboard to present the results.
-9. Prepared a one-page findings brief summarising the main observations.
+8. Created charts and an Excel dashboard.
+9. Prepared a one-page findings brief.
 
-Multiple objection codes could be assigned to one comment when it expressed more than one objection.
+A comment could receive multiple objection codes when it expressed more than one objection.
 
 ## Coding Framework
 
-Eight objection categories were used:
+Eight objection categories were used.
 
-| Code | Category | Definition |
-|---|---|---|
-| C1 | Learning curve | Difficult to learn or remember |
-| C2 | Standards | Existing decimal conventions are established |
-| C3 | Practicality | Limited real-world usefulness |
-| C4 | Efficiency | Another base may be mathematically better |
-| C5 | Readability | Symbols or digits may confuse users |
-| C6 | Compatibility | Difficult to integrate with existing systems |
-| C7 | Evidence | Benefits are not sufficiently demonstrated |
-| C8 | Adoption | Resistance to changing familiar habits |
+| Code | Category | Definition | Illustrative example (not a dataset quotation) |
+|---|---|---|---|
+| C1 | Learning curve | Difficult to learn or remember | "People would need time to learn the new digits." |
+| C2 | Standards | Existing decimal conventions are established | "Decimal is already the standard everywhere." |
+| C3 | Practicality | Limited real-world usefulness | "I don't see where this would be useful." |
+| C4 | Efficiency | Another base may be mathematically better | "Another number base may be more convenient." |
+| C5 | Readability | Symbols or digits may confuse users | "The symbols could be difficult to distinguish." |
+| C6 | Compatibility | Difficult to integrate with existing systems | "Existing software would need to support it." |
+| C7 | Evidence | Benefits are not sufficiently demonstrated | "There is not enough evidence that it is better." |
+| C8 | Adoption | Resistance to changing familiar habits | "People are unlikely to change what they already use." |
 
-Detailed definitions are available in `coding_scheme.csv`.
+The examples are explanatory illustrations, not direct quotations from collected comments. Detailed definitions are also available in `coding_scheme.csv`.
 
 ### Coding Rule
 
-A comment can be relevant to the discussion without expressing a specific objection covered by C1–C8. Such comments are retained with a blank `Objection_Codes` field. A blank field does not mean the comment is missing or automatically irrelevant.
+A comment can be relevant without expressing a specific objection covered by C1–C8. Such comments are retained with a blank `Objection_Codes` field. A blank field does not mean the comment is missing or automatically irrelevant.
+
+## Sentiment Classification
+
+Each relevant comment was assigned one of three sentiment labels:
+
+- **Positive:** The comment expresses a favourable opinion.
+- **Negative:** The comment expresses an unfavourable opinion.
+- **Neutral:** The comment is informational, factual, mixed, or does not express a clear positive or negative opinion.
+
+Sentiment classification used keyword-based rules. It is preliminary and may not fully capture context, sarcasm, or mixed opinions. It should not be interpreted as a definitive measurement of public sentiment.
 
 ## Final Results
 
@@ -72,7 +82,7 @@ The following results are based on the 115 relevant comments.
 
 **Key observation:** Standards, compatibility, and readability were the three most frequently recorded objection categories.
 
-Counts represent objection tags, not unique comments. A comment may receive multiple objection codes, so the total number of tags can exceed the number of relevant comments.
+Counts represent objection tags, not unique comments. Since a comment may receive multiple codes, the total number of objection tags can exceed the number of relevant comments.
 
 ### Sentiment Distribution
 
@@ -93,13 +103,13 @@ All 115 relevant comments came from Hacker News.
 
 The Excel dashboard contains five worksheets:
 
-1. **Comments** – Relevant comment records and their classifications.
+1. **Comments** – Relevant comment records and classifications.
 2. **Objection_Frequency** – Frequency of each objection category.
 3. **Sentiment** – Positive, Neutral, and Negative sentiment distribution.
 4. **Source_Split** – Distribution of comments by source.
 5. **Coding_Scheme** – Objection codes, categories, and definitions.
 
-Three PNG chart exports are also included:
+Three PNG chart exports are included:
 
 - `objection_frequency.png`
 - `sentiment_distribution.png`
@@ -109,7 +119,7 @@ Three PNG chart exports are also included:
 
 | File | Description |
 |---|---|
-| `gole_final_cleaned_comments.csv` | All 120 collected records, including the Relevant flag; 115 retained and 5 excluded. |
+| `gole_final_cleaned_comments.csv` | All 120 collected records, including the Relevant flag. |
 | `coding_scheme.csv` | Eight objection categories and their definitions. |
 | `Public_Objection_Dashboard.xlsx` | Excel dashboard with five worksheets and three charts. |
 | `Public_Objection_Analysis_Brief.pdf` | One-page summary of the main findings. |
@@ -120,8 +130,6 @@ Three PNG chart exports are also included:
 | `LICENSE` | MIT License. |
 
 ## Google Colab Notebook
-
-The analysis notebook is available here:
 
 [Open the Google Colab Notebook](https://colab.research.google.com/drive/1k8qdUJIvSYC45XlLKsEomQbSdIAzEYoM?usp=sharing)
 
@@ -150,8 +158,6 @@ The analysis notebook is available here:
 
 ### Install Required Packages
 
-Run the following command if the packages are not already installed:
-
 ```bash
 pip install pandas==2.2.3 matplotlib==3.10.0 openpyxl==3.1.5
 ```
@@ -159,12 +165,12 @@ pip install pandas==2.2.3 matplotlib==3.10.0 openpyxl==3.1.5
 ### Run the Project
 
 1. Open the Google Colab notebook using the link above.
-2. Ensure the cleaned CSV dataset is available in the Colab environment.
+2. Make the cleaned CSV dataset available in the Colab environment.
 3. Run the notebook cells in sequence.
 4. Review the cleaned dataset, objection frequencies, and sentiment results.
 5. Generate the visualisations and Excel dashboard.
 
-The Excel dashboard and PDF brief are provided in this repository as final project outputs.
+The Excel dashboard and PDF brief are included as final project outputs.
 
 ## Limitations
 
@@ -172,17 +178,19 @@ The Excel dashboard and PDF brief are provided in this repository as final proje
 - The sample is not representative of the wider population.
 - Objection coding uses keyword-based classification and may miss context, sarcasm, or indirect objections.
 - Sentiment classification is preliminary and may not capture complex or mixed opinions.
-- Independent second-coder validation was not completed; the coding framework would benefit from further validation.
+- Independent second-coder validation was not completed.
 - Practical severity of objections was not independently measured.
 
 The findings should therefore be interpreted as preliminary descriptive results.
 
 ## AI Assistance
 
-AI tools were used to assist with Python coding, data analysis, documentation, and interpretation. The outputs were reviewed and corrected during the project.
+AI tools assisted with Python coding, data analysis, documentation, and interpretation. The outputs were reviewed and corrected during the project.
 
 ## Project Status
 
 **Completed – Preliminary Public Comment Analysis**
 
-The findings are intended for research and analysis purposes. They describe the collected sample and should not be interpreted as population-level conclusions.
+This project is intended for research and analysis purposes. It describes the collected sample and should not be interpreted as a population-level conclusion.
+
+**DRAFT – Preliminary findings.**
