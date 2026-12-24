@@ -1,9 +1,9 @@
-Code,Category,Definition
-C1,Learning curve,Difficult to learn or remember
-C2,Standards,Existing decimal conventions are established
-C3,Practicality,Limited real-world usefulness
-C4,Efficiency,Another base may be mathematically better
-C5,Readability,Symbols or digits may confuse users
-C6,Compatibility,Difficult to integrate with existing systems
-C7,Evidence,Benefits are not sufficiently demonstrated
-C8,Adoption,Resistance to changing familiar habits
+Code,Category,Definition,Example
+C1,Learning curve,Difficult to learn or remember,"Its interesting. When I first encountered complex numbers when starting high school it was very difficult to wrap my head around how they could be actual numbers."
+C2,Standards,Existing decimal conventions are established,"At this point the convention is base-10 and it probably won't change for a while."
+C3,Practicality,Limited real-world usefulness,"I struggle to see who you are writing for."
+C4,Efficiency,Another base may be mathematically better,"Base 12 and base 60 are actually much nicer to work with mentally than 10."
+C5,Readability,Symbols or digits may confuse users,"In case it's not obvious... D E A D B E E F Those are all valid hexadecimal characters."
+C6,Compatibility,Difficult to integrate with existing systems,"The article is specifically about conversion between floating points encoded in decimal and floating point encoded in binary."
+C7,Evidence,Benefits are not sufficiently demonstrated,"Without addressing the benefits of using base-12, the supposedly simplifying arithmetic example is atrociously awful."
+C8,Adoption,Resistance to changing familiar habits,"The existing convention does matter, and probably matters a lot more in general than the better alternative."
