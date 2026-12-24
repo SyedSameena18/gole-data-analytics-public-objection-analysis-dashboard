@@ -1,115 +1,124 @@
 # Public Objection Analysis Dashboard
 
-**Organization:** eSetu Solutions Pvt. Ltd.  
-**Project:** Public Objection Analysis
+## Project Overview
 
-## 1. Project Overview
+This project analyses public comments discussing alternative numeral systems, including the Gole number system. The objective is to identify common objections, understand sentiment, and present the findings through an Excel dashboard.
 
-This project analyses public discussions about alternative numeral systems to identify recurring objections, sentiment patterns, and potential barriers to adoption.
+## Dataset
 
-## 2. Objectives
+- **Comments collected:** 120
+- **Relevant comments retained:** 115
+- **Irrelevant comments excluded:** 5
+- **Source platform:** Hacker News
+- **Source URLs and dates:** Included in the cleaned dataset.
+- **Privacy:** Usernames and personally identifying information were excluded.
 
-- Identify common objections to alternative numeral systems.
-- Categorise public comments using a defined coding framework.
-- Examine preliminary sentiment patterns.
-- Present findings through an Excel dashboard.
+The analysis uses comments from Hacker News only. Therefore, the findings represent this collected sample and should not be treated as representative of all public opinion.
 
-## 3. Data Collection
+## Methodology
 
-- **Platform:** Hacker News
-- **Records selected:** 120
-- **Collection method:** Public Hacker News API
-- **Fields:** Comment ID, comment text, source, source URL, date, objection codes, and sentiment.
+1. Collected 120 public comments using the Hacker News API.
+2. Stored comment text, source URLs, dates, and comment IDs.
+3. Removed personally identifying information.
+4. Reviewed relevance and excluded 5 unrelated comments.
+5. Applied an eight-category objection coding framework.
+6. Classified sentiment as Positive, Neutral, or Negative.
+7. Analysed objection frequencies and sentiment.
+8. Created an Excel dashboard to visualise the results.
 
-The sample was selected using keyword-based filtering. It is not a representative sample of all public opinion.
+Multiple objection codes could be assigned to one comment.
 
-## 4. Methodology
+## Coding Framework
 
-1. Retrieved public comments using Python.
-2. Filtered comments using relevant keywords.
-3. Applied preliminary objection categories using keyword-based rules.
-4. Assigned preliminary sentiment labels.
-5. Analysed objection frequencies and sentiment distributions.
-6. Created visualisations using Python and Excel.
+| Code | Objection Category |
+|---|---|
+| C1 | Learning curve |
+| C2 | Standards |
+| C3 | Practicality |
+| C4 | Efficiency |
+| C5 | Readability |
+| C6 | Compatibility |
+| C7 | Evidence |
+| C8 | Adoption |
 
-### Objection Coding Framework
+Detailed definitions are available in `coding_scheme.csv`.
 
-| Code | Category | Description |
-|---|---|---|
-| C1 | Learning curve | Difficulty in learning or remembering |
-| C2 | Standards | Existing decimal conventions are established |
-| C3 | Practicality | Limited real-world usefulness |
-| C4 | Efficiency | Mathematical efficiency of alternative bases |
-| C5 | Readability | Symbols or digits may confuse users |
-| C6 | Compatibility | Difficulty integrating with existing systems |
-| C7 | Evidence | Benefits are not sufficiently demonstrated |
-| C8 | Adoption | Resistance to changing familiar habits |
+## Final Results
 
-Multiple objection categories may apply to one comment.
+### Objection Frequency
 
-## 5. Preliminary Observations
+| Code | Objection | Count |
+|---|---|---:|
+| C2 | Standards | 80 |
+| C6 | Compatibility | 60 |
+| C5 | Readability | 30 |
+| C4 | Efficiency | 27 |
+| C8 | Adoption | 13 |
+| C7 | Evidence | 12 |
+| C1 | Learning curve | 9 |
+| C3 | Practicality | 8 |
 
-The initial automated coding identified these recurring themes:
+Counts represent objection tags, not unique comments. A comment may contain multiple tags.
 
-| Objection Category | Tags |
+### Sentiment Distribution
+
+| Sentiment | Comments |
 |---|---:|
-| Standards (C2) | 82 |
-| Compatibility (C6) | 59 |
-| Readability (C5) | 37 |
-| Efficiency (C4) | 22 |
-| Evidence (C7) | 11 |
-| Adoption (C8) | 11 |
-| Learning curve (C1) | 10 |
-| Practicality (C3) | 9 |
+| Neutral | 77 |
+| Positive | 27 |
+| Negative | 11 |
 
-*Counts represent tags, not unique comments. Multiple categories may apply to one comment. These are preliminary automated results requiring manual validation.*
+## Dashboard
 
-## 6. Tools Used
+The Excel dashboard contains three visualisations:
+
+- Objection frequency
+- Sentiment distribution
+- Source distribution
+
+PNG chart exports are also included in the repository.
+
+## Repository Files
+
+| File | Description |
+|---|---|
+| `gole_final_cleaned_comments.csv` | Cleaned comment dataset |
+| `coding_scheme.csv` | Objection categories and definitions |
+| `Public_Objection_Dashboard.xlsx` | Excel dashboard |
+| `Public_Objection_Analysis_Brief.pdf` | Summary of key findings |
+| `objection_frequency.png` | Objection frequency chart |
+| `sentiment_distribution.png` | Sentiment chart |
+| `source_distribution.png` | Source distribution chart |
+
+## Notebook
+
+Google Colab notebook:
+
+https://colab.research.google.com/drive/1k8qdUJIvSYC45XlLKsEomQbSdIAzEYoM?usp=sharing
+
+## Tools and Technologies
 
 - Python
 - Google Colab
 - Pandas
-- NumPy
+- Regular Expressions
 - Matplotlib
-- Seaborn
-- Microsoft Excel
-- GitHub
+- Excel
+- Hacker News API
 
-## 7. Setup and Requirements
+## Limitations
 
-The analysis was developed using Google Colab and Python.
+- The dataset contains comments from only one platform.
+- Keyword-based coding may miss context, sarcasm, or indirect objections.
+- Sentiment classification is preliminary and may require further manual validation.
+- The sample should not be considered representative of the wider population.
 
-### Required Libraries
+## AI Assistance
 
-Install the required Python libraries using:
+AI tools were used to assist with coding, analysis, documentation, and interpretation. Results were reviewed and corrected during the analysis process.
 
-```bash
-pip install pandas numpy matplotlib seaborn openpyxl
-```
+## Project Status
 
-### Project Files
+**Completed – Preliminary Public Comment Analysis**
 
-The repository contains the following deliverables:
-
-- `public_objection_comments_120.csv` – Selected public comment dataset
-- `coding_scheme.csv` – Objection category definitions
-- `Public_Objection_Dashboard.xlsx` – Excel dashboard and analysis
-- `Public_Objection_Analysis_Brief.pdf` – Project summary
-- `objection_frequency.png` – Objection frequency chart
-- `sentiment_distribution.png` – Sentiment distribution chart
-- `source_distribution.png` – Source distribution chart
-- `LICENSE` – MIT License
-
-The analysis notebook was developed in Google Colab and is not included in this repository.
-
-## 8. Limitations
-
-- Data is currently from one platform.
-- Discussions concern alternative numeral systems broadly, not exclusively Gole or base-100.
-- Keyword-based classification may misinterpret context, sarcasm, or mixed opinions.
-- Sentiment labels are preliminary and require manual validation.
-- Findings should not be generalised to the entire population.
-
-## 9. AI Assistance Disclosure
-
-AI assistance was used for workflow guidance, coding support, and preliminary analysis.
+The findings are intended for research and analysis purposes and should be treated as preliminary.
