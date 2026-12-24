@@ -43,6 +43,8 @@ Multiple objection codes could be assigned to one comment.
 
 Detailed definitions are available in `coding_scheme.csv`.
 
+## **Coding rule:** A comment can be relevant to the discussion without expressing a specific objection covered by C1–C8. Such comments are retained with a blank `Objection_Codes` field. A blank field does not mean the comment is missing or automatically irrelevant.
+
 ## Final Results
 
 ### Objection Frequency
